@@ -97,7 +97,7 @@ let ph=document.getElementById("phone").value;
 let a=document.getElementById("address").value;
 if(!cart.length||!n||!ph||!a){alert("Please fill all details and add products.");return;}
 let msg=`CLIMAX FASHION ORDER\nName: ${n}\nPhone: ${ph}\nAddress: ${a}\nPayment: ${document.getElementById("payment").value}\nProducts: ${cart.map(p=>p.name+" ৳"+p.price).join(", ")}\nTotal: ৳${cart.reduce((s,p)=>s+p.price,0)}`;
-window.open("https://wa.me/8801XXXXXXXXX?text="+encodeURIComponent(msg),"_blank");
+window.open("https://wa.me/8801980739882?text="+encodeURIComponent(msg),"_blank");
 }
 </script>
 </body>
