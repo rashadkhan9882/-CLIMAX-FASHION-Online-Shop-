@@ -1,104 +1,71 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLIMAX FASHION</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;color:#292929}
-.top{background:#222;color:white;text-align:center;padding:10px;font-size:12px}
-header{text-align:center;padding:24px;border-bottom:1px solid #eee}
-.logo{font-size:27px;font-weight:bold;letter-spacing:3px}
-.logo span{color:#b38b54}
-nav{display:flex;justify-content:center;gap:25px;padding:15px;border-bottom:1px solid #eee}
-nav a{color:#222;text-decoration:none;font-size:13px}
-.hero{text-align:center;background:#f2eee8;padding:65px 15px}
-.hero h1{font-size:30px;letter-spacing:2px}
-button{cursor:pointer;padding:12px;background:#222;color:white;border:0}
-.section{padding:25px 12px}
-h2{text-align:center}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.product{border:1px solid #eee;padding:8px}
-.product img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.product h3{font-size:14px}
-.price{font-weight:bold;margin:10px 0}
-.product button{width:100%}
-#cart{background:#f5f2ed;padding:20px;margin-top:25px}
-input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc}
-footer{background:#222;color:white;text-align:center;padding:25px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#292333;background:#fff}
+header{background:#292333;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:bold}.logo span{color:#ff9ebd}
+button{border:0;border-radius:8px;padding:10px 14px;background:#292333;color:white}
+.hero{margin:18px;padding:28px;border-radius:18px;background:linear-gradient(120deg,#ffd6e5,#f9e7c8,#dcd8ff)}
+.hero h1{font-size:34px;margin:8px 0}.hero p{line-height:1.5}
+section{padding:16px}.cats,.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cat{padding:20px 8px;text-align:center;border-radius:12px;background:#ffe2ec;font-weight:bold}
+.cat:nth-child(2){background:#e9e2ff}.cat:nth-child(3){background:#fff0d5}.cat:nth-child(4){background:#ddf2e7}
+.card{border:1px solid #eee;border-radius:12px;overflow:hidden}.card img{width:100%;height:160px;object-fit:cover;background:#f4edf0}.card div{padding:10px}.price{font-weight:bold;color:#a34c72}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+.panel{margin:16px;padding:16px;border:1px solid #ddd;border-radius:12px}.hide{display:none}
+footer{text-align:center;background:#292333;color:white;padding:25px;margin-top:25px}
+@media(min-width:700px){.cats{grid-template-columns:repeat(4,1fr)}.products{grid-template-columns:repeat(4,1fr)}.hero{padding:55px}}
 </style>
 </head>
 <body>
-<div class="top">WELCOME TO CLIMAX FASHION</div>
-<header>
-<div class="logo">CLIMAX <span>FASHION</span></div>
-<p>STYLE • QUALITY • COMFORT</p>
-</header>
-<nav>
-<a href="#home">HOME</a>
-<a href="#shop">SHOP</a>
-<a href="#cart">CART 🛒</a>
-</nav>
-<section class="hero" id="home">
-<h1>NEW COLLECTION</h1>
-<p>Discover Your Perfect Style</p>
-<button onclick="location.href='#shop'">SHOP NOW</button>
-</section>
-<section class="section" id="shop">
-<h2>OUR COLLECTION</h2>
-<div class="grid" id="products"></div>
-</section>
-<section id="cart">
-<h2>YOUR CART</h2>
-<div id="items">Your cart is empty.</div>
-<p id="total">Total: ৳0</p>
-<h3>DELIVERY DETAILS</h3>
-<input id="name" placeholder="Your Name">
-<input id="phone" placeholder="Phone Number">
-<input id="address" placeholder="Full Address">
-<select id="payment">
-<option>Cash on Delivery</option>
-<option>bKash</option>
-<option>Nagad</option>
-</select>
-<button onclick="order()">ORDER ON WHATSAPP</button>
-</section>
-<footer>
-<h3>CLIMAX FASHION</h3>
-<p>Thank you for shopping with us!</p>
-</footer>
+<header><div class="logo">CLIMAX <span>FASHION</span></div><div><button onclick="show('shop')">Shop</button> <button onclick="show('admin')">Account</button></div></header>
+
+<div id="shop">
+<div class="hero"><small>NEW COLLECTION</small><h1>Find Your Style</h1><p>আপনার পছন্দের পোশাক কিনুন CLIMAX FASHION থেকে।</p><button onclick="document.getElementById('products').scrollIntoView()">SHOP NOW</button></div>
+<section><h2>Collections</h2><div class="cats" id="categories"></div></section>
+<section><h2>Our Products</h2><input id="search" placeholder="পণ্য খুঁজুন" oninput="showProducts()"><div class="products" id="products"></div></section>
+<section><h2>Cart (<span id="count">0</span>)</h2><div id="cart"></div><input id="name" placeholder="আপনার নাম"><input id="phone" placeholder="মোবাইল নম্বর"><textarea id="address" placeholder="সম্পূর্ণ ঠিকানা"></textarea><button onclick="orderNow()">অর্ডার করুন</button></section>
+</div>
+
+<div id="admin" class="hide">
+<div class="panel"><button onclick="show('shop')">ওয়েবসাইটে ফিরে যান</button><h2>Admin Panel</h2><p>ডেমো পাসওয়ার্ড: 2468</p><input id="password" type="password" placeholder="পাসওয়ার্ড"><button onclick="login()">Login</button></div>
+<div id="tools" class="panel hide">
+<h3>নতুন পণ্য যোগ করুন</h3>
+<input id="pname" placeholder="পণ্যের নাম"><input id="price" type="number" placeholder="দাম">
+<input id="category" placeholder="ক্যাটাগরি"><input id="photo" placeholder="ছবির URL">
+<button onclick="addProduct()">পণ্য যোগ করুন</button>
+<h3>ক্যাটাগরি যোগ করুন</h3><input id="newcat" placeholder="ক্যাটাগরির নাম"><button onclick="addCategory()">যোগ করুন</button>
+<h3>Customer Update</h3><textarea id="news" placeholder="নতুন অফার বা আপডেট লিখুন"></textarea><button onclick="publish()">আপডেট দেখান</button><p id="update"></p>
+<h3>পণ্য তালিকা</h3><div id="manage"></div>
+</div></div>
+
+<footer>CLIMAX FASHION<br>Style that feels like you.</footer>
 <script>
-const products=[
-{name:"Anarkali Suit Set",price:2650,img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500"},
-{name:"Cotton Dress",price:2350,img:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=500"},
-{name:"Printed Suit Set",price:2750,img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500"},
-{name:"Fashion Pant",price:1250,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500"}
+let products=[
+{name:"Anarkali Suit Set",price:2650,category:"Anarkali",photo:"https://images.unsplash.com/photo-1583391733956-6c78276477e8?w=500"},
+{name:"Cotton Dress",price:2350,category:"Dresses",photo:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500"},
+{name:"Printed Suit Set",price:2750,category:"Kurta Set",photo:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500"},
+{name:"Fashion Pant",price:1250,category:"Bottoms",photo:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500"}
 ];
-let cart=[];
-document.getElementById("products").innerHTML=products.map((p,i)=>`
-<div class="product">
-<img src="${p.img}">
-<h3>${p.name}</h3>
-<div class="price">৳${p.price}</div>
-<button onclick="add(${i})">ADD TO CART</button>
-</div>`).join("");
-function add(i){cart.push(products[i]);show();}
-function show(){
-document.getElementById("items").innerHTML=cart.map((p,i)=>
-`${p.name} - ৳${p.price} <button onclick="removeItem(${i})">Remove</button>`).join("<br><br>")||"Your cart is empty.";
-document.getElementById("total").innerText="Total: ৳"+cart.reduce((s,p)=>s+p.price,0);
-}
-function removeItem(i){cart.splice(i,1);show();}
-function order(){
-let n=document.getElementById("name").value;
-let ph=document.getElementById("phone").value;
-let a=document.getElementById("address").value;
-if(!cart.length||!n||!ph||!a){alert("Please fill all details and add products.");return;}
-let msg=`CLIMAX FASHION ORDER\nName: ${n}\nPhone: ${ph}\nAddress: ${a}\nPayment: ${document.getElementById("payment").value}\nProducts: ${cart.map(p=>p.name+" ৳"+p.price).join(", ")}\nTotal: ৳${cart.reduce((s,p)=>s+p.price,0)}`;
-window.open("https://wa.me/8801980739882?text="+encodeURIComponent(msg),"_blank");
-}
+let categories=["Anarkali","Dresses","Kurta Set","Bottoms"],cart=[];
+function show(id){document.getElementById("shop").classList.toggle("hide",id!=="shop");document.getElementById("admin").classList.toggle("hide",id!=="admin")}
+function showProducts(){let q=document.getElementById("search").value.toLowerCase();document.getElementById("products").innerHTML=products.filter(p=>p.name.toLowerCase().includes(q)).map((p,i)=>`<div class="card"><img src="${p.photo}"><div><b>${p.name}</b><p class="price">৳${p.price}</p><button onclick="addCart(${i})">Add to Cart</button></div></div>`).join("")}
+function showCategories(){document.getElementById("categories").innerHTML=categories.map(c=>`<div class="cat">${c}</div>`).join("")}
+function addCart(i){cart.push(products[i]);document.getElementById("count").innerText=cart.length;document.getElementById("cart").innerHTML=cart.map((p,i)=>`<p>${p.name} — ৳${p.price} <button onclick="removeCart(${i})">Remove</button></p>`).join("")}
+function removeCart(i){cart.splice(i,1);document.getElementById("count").innerText=cart.length;document.getElementById("cart").innerHTML=cart.map((p,i)=>`<p>${p.name} — ৳${p.price} <button onclick="removeCart(${i})">Remove</button></p>`).join("")}
+function orderNow(){if(!cart.length)return alert("আগে পণ্য কার্টে যোগ করুন");let msg="CLIMAX FASHION ORDER%0Aনাম: "+encodeURIComponent(name.value)+"%0Aফোন: "+encodeURIComponent(phone.value)+"%0Aঠিকানা: "+encodeURIComponent(address.value)+"%0Aপণ্য: "+encodeURIComponent(cart.map(p=>p.name).join(", "));window.open("https://wa.me/8801980739882?text="+msg,"_blank")}
+function login(){if(password.value==="2468")tools.classList.remove("hide");else alert("পাসওয়ার্ড সঠিক নয়")}
+function addProduct(){if(!pname.value||!price.value)return alert("নাম ও দাম লিখুন");products.push({name:pname.value,price:Number(price.value),category:category.value,photo:photo.value});showProducts();manageProducts()}
+function addCategory(){if(newcat.value){categories.push(newcat.value);showCategories();newcat.value=""}}
+function publish(){document.getElementById("update").innerText=news.value}
+function manageProducts(){manage.innerHTML=products.map((p,i)=>`<p>${p.name} <button onclick="deleteProduct(${i})">Delete</button></p>`).join("")}
+function deleteProduct(i){products.splice(i,1);showProducts();manageProducts()}
+showProducts();showCategories();manageProducts();
 </script>
 </body>
 </html>
+
